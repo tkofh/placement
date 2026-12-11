@@ -22,12 +22,12 @@ Status: design draft for Tim, 2026-10-19. Not started.
 
 What each one costs, in Tim's problem cases:
 
-| Mechanism | Symptom | Cases |
-|---|---|---|
-| Fixed lane offsets | auth->db's lane (385.75) sits below where auth's clearance lets it run (<= 378.34), so it steps down, and billing->db steps with it | 2 |
-| Lane lines | mailer rides the bundle's lanes and gets pinched; patched by the pinch rule, which marks them | 2, 3, 4 |
+| Mechanism                     | Symptom                                                                                                                                                                                                                                                                                                             | Cases                               |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| Fixed lane offsets            | auth->db's lane (385.75) sits below where auth's clearance lets it run (<= 378.34), so it steps down, and billing->db steps with it                                                                                                                                                                                 | 2                                   |
+| Lane lines                    | mailer rides the bundle's lanes and gets pinched; patched by the pinch rule, which marks them                                                                                                                                                                                                                       | 2, 3, 4                             |
 | Zone face plus lane-end lines | the search runs down three vertical lines within 3 px (event bus's lane ends 766.11, db's zone face 765.26, db's clearance edge 768) and hops between them for under a pixel each. The nudge places each piece on its own and pushes the middle one, which crosses the bundle, a gap clear of the zone: the bracket | 1, and 3 and 4 after the pinch rule |
-| Lines a pixel apart | small moves of a rect reorder near-ties; mailer and indexer change at almost every threshold of the auth sweep | all |
+| Lines a pixel apart           | small moves of a rect reorder near-ties; mailer and indexer change at almost every threshold of the auth sweep                                                                                                                                                                                                      | all                                 |
 
 ## What we want
 
@@ -41,7 +41,7 @@ members run straight, clear of the fan.
 
 A merge has three parts, from the port out:
 
-- **Trunk**: the port's line from the port to the *branch*, the distance
+- **Trunk**: the port's line from the port to the _branch_, the distance
   `B` from the side where the fan ends. The shared adornments pack onto it.
   Every member lies on it, on top of the others. It is held.
 - **Fan**: each member steps off the trunk to its lane, with today's
