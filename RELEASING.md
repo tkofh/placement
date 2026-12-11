@@ -17,3 +17,12 @@ The workflows in `.github/workflows/` are ready, but publishing needs two pieces
 4. Approve the deployment. The job runs lint, build, tests, and typecheck again on the exact tree that it publishes. Then `changeset publish` publishes with provenance, pushes the `placement@x.y.z` and `@placement/vue@x.y.z` git tags, and creates the GitHub Releases.
 
 If a push to `main` leaves nothing to publish, the workflow never requests approval. This happens when the current versions are already on npm, or when changesets are still pending.
+
+## Pre-release mode
+
+The repo is in Changesets pre-release mode on the `next` tag (`.changeset/pre.json`):
+
+- Publishes go to the `next` dist-tag on npm, not `latest`. `changeset publish` picks the tag from `pre.json`.
+- Consumed changeset files stay on disk and are recorded in `pre.json`'s `changesets` array. Never add entries to that array by hand: a changeset listed there counts as applied and is skipped.
+
+To leave it, run `pnpm changeset pre exit`, commit the changed `pre.json`, and merge it to `main`. The next Version Packages PR versions the packages to their stable versions and collapses the pre-release changelog entries; that publish lands on `latest`.
