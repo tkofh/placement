@@ -1638,8 +1638,8 @@ describe('properties', () => {
   // last segments as long as the adornments at its ends. Corners and flow
   // adornments keep clear of each other. Seed 11 runs the whole
   // `Hierarchy.apply` on all eight variants, which takes about five
-  // seconds.
-  const slow = { timeout: 15_000 }
+  // seconds here, and around 25 on a CI runner.
+  const slow = { timeout: 60_000 }
   test.each([11, 12, 13, 14, 15, 16, 17, 18])('random graph %i with sides', slow, (seed) => {
     const { nodes, edges } = randomGraph(seed, 12, 18, true)
     for (const backEdges of Object.values(Hierarchy.backEdges)) {
