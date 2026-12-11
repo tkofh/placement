@@ -117,6 +117,10 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # The @placement/vue browser tests run in headless Chromium, WebKit and Firefox, as in ci.yml.
+      - name: Install Playwright browsers
+        run: pnpm --filter @placement/vue exec playwright install --with-deps chromium webkit firefox
+
       # The Version Packages PR is opened by GITHUB_TOKEN, so CI never runs on
       # it; this is the verification gate for the exact tree being published.
       - name: Check, build, test, typecheck
